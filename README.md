@@ -38,7 +38,7 @@ Main flake-utils-plus features (Attributes visible from `flake.nix`):
     - Option [`nix.linkInputs`](./lib/options.nix) - Symlink inputs to /etc/nix/inputs.
     - Simple and clean support for multiple `nixpkgs` references.
     - `nixpkgs` references patching.
-    - `channelsConfig` - Config applied to all `nixpkgs` references.
+    - `channelsConfig` - Config applied to all `nixpkgs` references. Note: setting `nixpkgs.config` from a host module does not work - hosts get their channel as `nixpkgs.pkgs`, so nixpkgs rejects extra config; put it here or in `channels.<name>.config` instead.
     - `hostDefaults` - Default configuration shared between host definitions.
     - `outputsBuilder` - Clean way to export packages/apps/etc.
     - `sharedOverlays` - Overlays applied on all imported channels.
